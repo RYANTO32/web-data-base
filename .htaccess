@@ -1,0 +1,18 @@
+# Aktifkan rewrite engine
+RewriteEngine On
+RewriteBase /touringfund/
+
+# Jangan looping untuk file/folder yang benar-benar ada
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Arahkan ke index.php (Front Controller) jika bukan file nyata
+RewriteRule ^ index.php [L]
+
+# Cegah akses langsung ke folder sensitif
+RedirectMatch 403 ^/(config|db|\.env)
+
+# Force HTTPS (opsional, kalau server support SSL)
+# RewriteCond %{HTTPS} !=on
+# RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
